@@ -1,21 +1,36 @@
-Objectives
+# ASCII Color
 
-You must follow the same instructions as in the first subject but this time with colors.
+A Go command-line exercise that extends ASCII-art text rendering with colour selection.
 
-The output should manipulate colors using the flag --color=<color> <substring to be colored>, in which --color is the flag and <color> is the color desired by the user and <substring to be colored> is the substring that you can chose to be colored. These colors can be achieved using different notations (color code systems, like RGB, hsl, ANSI...), it is up to you to choose which one you want to use.
+## Intended usage
+The exercise specification describes a colour option in this form:
+    go run . --color=red kit "a king kitten have kit"
 
-    The substring to be colored can be a single letter or more
+The colour flag selects the colour, while the optional substring identifies which matching text should be highlighted. The specification also describes colouring the complete string when no substring is supplied.
 
-    If the substring is not specified, the whole string should be colored.
+## Requirements
+- Go installed.
 
-    The flag must have exactly the same format as above, any other formats must return the following usage message:
+    go version
 
-Usage: go run . [OPTION] [STRING]
+## Run
+From the repository root:
+    go run .
 
-EX: go run . --color=<color> <substring to be colored> "something"
-Usage
-$ go run . --color=red kit "a king kitten have kit"
+Use the source implementation to confirm the currently supported argument format and banner behaviour.
 
-For the example above, the substring kit in the word kitten and the word kit at the end should be colored.
+## Concepts practised
+- Command-line argument parsing
+- String matching
+- ANSI terminal colour output
+- Input validation
+- Reusing text-rendering logic
 
-If there are other ascii-art optional projects implemented, the program should accept other correctly formatted [OPTION] and/or [BANNER]. Additionally, the program must still be able to run with a single [STRING] argument.
+## Quality checks
+    go test ./...
+    go vet ./...
+
+## Author
+Prince Ofuru Solomon — https://github.com/So-Prince
+
+*The usage description reflects the exercise requirements; consult the implementation for the exact current behaviour.*
